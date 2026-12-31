@@ -45,7 +45,7 @@ public class BowAimbot extends Module {
         if (best == null) return;
 
         double ticks = prediction.get();
-        Vec3d aim = best.getPos().add(best.getVelocity().multiply(ticks));
+        Vec3d aim = best.getEntityPos().add(best.getVelocity().multiply(ticks));
         Vec3d eye = mc.player.getEyePos();
         double dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z;
         double h = Math.sqrt(dx * dx + dz * dz);
