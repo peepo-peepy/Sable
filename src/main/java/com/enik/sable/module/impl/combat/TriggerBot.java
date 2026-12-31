@@ -5,7 +5,6 @@ import com.enik.sable.module.Module;
 import com.enik.sable.module.setting.BooleanSetting;
 import com.enik.sable.module.setting.NumberSetting;
 import net.minecraft.entity.Entity;
-import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import org.lwjgl.glfw.GLFW;
 
@@ -14,11 +13,14 @@ public class TriggerBot extends Module {
     private final NumberSetting delay = number("Delay", 0, 220, 5, 15);
     private final BooleanSetting onlyCrit = bool("OnlyCrit", false);
     private final BooleanSetting hold = bool("Hold", false);
-    private long lastAttack = 0L;
+    private long lastClickNanos;
 
     public TriggerBot() {
-        super("trigger_bot", "TriggerBot", "Clicks the instant a crosshair raycast lands on a target.", Category.COMBAT, GLFW.GLFW_KEY_T);
+        super("trigger_bot", "TriggerBot", "Queues a vanilla left-click when the crosshair is on a target.", Category.COMBAT, GLFW.GLFW_KEY_T);
     }
+
+    @Override
+    public void onEnable() { lastClickNanos = 0L; }
 
     @Override
     public void onTick() {
@@ -30,14 +32,12 @@ public class TriggerBot extends Module {
         if (target == null || target == mc.player || !target.isAlive()) return;
         if (onlyCrit.get() && mc.player.getVelocity().y >= 0.0) return;
 
-        long now = System.currentTimeMillis();
-        if (now - lastAttack < delay.get().longValue()) return;
+        long now = System.nanoTime();
+        long interval = Math.max((long) (1_000_000_000.0 / cps.get()), delay.get().longValue() * 1_000_000L);
+        if (lastClickNanos != 0L && now - lastClickNanos < interval) return;
+        if (mc.player.getAttackCooldownProgress(0.5F) < 0.9F) return;
 
-        double threshold = Math.min(1.0, cps.get() / 20.0);
-        if (mc.player.getAttackCooldownProgress(0.5F) < threshold) return;
-
-        mc.interactionManager.attackEntity(mc.player, target);
-        mc.player.swingHand(Hand.MAIN_HAND);
-        lastAttack = now;
+        simulateLeftClick();
+        lastClickNanos = now;
     }
 }
