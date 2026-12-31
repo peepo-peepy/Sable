@@ -28,7 +28,7 @@ public abstract class EntityMixin {
         Backtrack bt = (Backtrack) ModuleRegistry.get("backtrack");
         if (bt != null && bt.isEnabled() && self instanceof PlayerEntity) {
             Vec3d delayed = bt.delayedPos(self);
-            Vec3d delta = delayed.subtract(self.getPos());
+            Vec3d delta = delayed.subtract(self.getEntityPos());
             if (delta.lengthSquared() > 0.0001) {
                 box = box.offset(delta.x, delta.y, delta.z);
             }
