@@ -2,9 +2,12 @@ package com.enik.sable.module;
 
 import com.enik.sable.module.setting.*;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +45,14 @@ public abstract class Module {
 
     protected ModeSetting mode(String name, String def, String... modes) {
         return add(new ModeSetting(name, def, modes));
+    }
+
+    /**
+     * Queue a left-button press through Minecraft's normal input pipeline.
+     * The next client input pass performs the click using vanilla interaction.
+     */
+    protected final void simulateLeftClick() {
+        KeyBinding.onKeyPressed(InputUtil.Type.MOUSE.createFromCode(GLFW.GLFW_MOUSE_BUTTON_LEFT));
     }
 
     public final void toggle() {
