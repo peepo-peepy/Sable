@@ -33,7 +33,7 @@ public class Backtrack extends Module {
         for (Entity e : mc.world.getEntities()) {
             if (!(e instanceof PlayerEntity) || e == mc.player || !e.isAlive()) continue;
             Deque<Vec3d> q = history.computeIfAbsent(e.getUuid(), k -> new ArrayDeque<Vec3d>());
-            q.addLast(e.getPos());
+            q.addLast(e.getEntityPos());
             while (q.size() > max) q.removeFirst();
         }
     }
@@ -44,10 +44,10 @@ public class Backtrack extends Module {
     }
 
     public Vec3d delayedPos(Entity entity) {
-        if (mc.player == null || entity == mc.player) return entity.getPos();
-        if (onlyWhenTargeting.get() && !(mc.crosshairTarget instanceof EntityHitResult)) return entity.getPos();
+        if (mc.player == null || entity == mc.player) return entity.getEntityPos();
+        if (onlyWhenTargeting.get() && !(mc.crosshairTarget instanceof EntityHitResult)) return entity.getEntityPos();
         Deque<Vec3d> q = history.get(entity.getUuid());
-        if (q == null || q.isEmpty()) return entity.getPos();
+        if (q == null || q.isEmpty()) return entity.getEntityPos();
         return q.peekFirst();
     }
 
