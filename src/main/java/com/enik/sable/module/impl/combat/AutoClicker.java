@@ -28,7 +28,7 @@ public class AutoClicker extends Module {
     public void onTick() {
         if (mc.player == null || mc.interactionManager == null) return;
         if (hold.get() && !mc.options.attackKey.isPressed()) return;
-        if (whileEating.get() && mc.player.isUsingItem()) return;
+        if (!whileEating.get() && mc.player.isUsingItem()) return;
 
         long now = System.nanoTime();
         long interval = (long) (1_000_000_000.0 / cps.get());
