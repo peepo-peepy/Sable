@@ -83,7 +83,7 @@ done < <(jq -c '.modules[]' "$MANIFEST")
   echo "public enum Category {"
   while IFS= read -r c; do
     cname="$(echo "$c" | jq -r '.id' | tr '[:lower:]' '[:upper:]')"
-    cname_rest="$(echo "$cname" | cut -c1)$(echo "$cname" | cut -c2- | tr '[:upper:]' '[:lower:]')"
+    cname_rest="$cname"
     cdisplay="$(echo "$c" | jq -r '.label')"; cicon="$(echo "$c" | jq -r '.icon')"
     echo "  ${cname_rest}(\"${cdisplay}\", \"${cicon}\"),"
   done < <(jq -c '.categories[]' "$MANIFEST")
