@@ -1,0 +1,515 @@
+{
+  "categories": [
+    {
+      "id": "combat",
+      "label": "Combat",
+      "icon": "sword"
+    },
+    {
+      "id": "movement",
+      "label": "Movement",
+      "icon": "wrench"
+    },
+    {
+      "id": "player",
+      "label": "Player",
+      "icon": "user"
+    },
+    {
+      "id": "render",
+      "label": "Render",
+      "icon": "eye"
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "icon": "globe"
+    },
+    {
+      "id": "misc",
+      "label": "Misc",
+      "icon": "grid"
+    }
+  ],
+  "modules": [
+    {
+      "name": "KillAura",
+      "description": "Rotates and swings at the nearest in-range target.",
+      "key": "R",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Range",
+          "min": 2.8,
+          "max": 3.6,
+          "default": 3.1
+        },
+        {
+          "type": "number",
+          "name": "CPS",
+          "min": 8,
+          "max": 14,
+          "default": 11
+        },
+        {
+          "type": "mode",
+          "name": "Mode",
+          "options": [
+            "Vanilla",
+            "Rotate",
+            "Silent"
+          ],
+          "default": "Vanilla"
+        },
+        {
+          "type": "mode",
+          "name": "Target",
+          "options": [
+            "Distance",
+            "Health",
+            "Angle"
+          ],
+          "default": "Distance"
+        },
+        {
+          "type": "boolean",
+          "name": "ThroughWalls",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "name": "Swing",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "CritAura",
+      "description": "Times jumps for guaranteed critical hits on the next swing.",
+      "key": "C",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Chance",
+          "min": 0,
+          "max": 100,
+          "default": 85
+        },
+        {
+          "type": "mode",
+          "name": "JumpTiming",
+          "options": [
+            "Vanilla",
+            "Reverse"
+          ],
+          "default": "Vanilla"
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhenFalling",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "AimAssist",
+      "description": "Smooth, humanized aim smoothing toward the nearest valid target.",
+      "key": "A",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Strength",
+          "min": 0,
+          "max": 100,
+          "default": 45
+        },
+        {
+          "type": "number",
+          "name": "Smoothing",
+          "min": 0.1,
+          "max": 1,
+          "default": 0.6
+        },
+        {
+          "type": "number",
+          "name": "YawBias",
+          "min": -2,
+          "max": 2,
+          "default": 0
+        },
+        {
+          "type": "number",
+          "name": "PitchBias",
+          "min": -2,
+          "max": 2,
+          "default": 0
+        },
+        {
+          "type": "number",
+          "name": "MaxAngle",
+          "min": 30,
+          "max": 180,
+          "default": 90
+        },
+        {
+          "type": "number",
+          "name": "Randomness",
+          "min": 0,
+          "max": 5,
+          "default": 0.8
+        }
+      ]
+    },
+    {
+      "name": "TriggerBot",
+      "description": "Clicks the instant a crosshair raycast lands on a target.",
+      "key": "T",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "CPS",
+          "min": 1,
+          "max": 20,
+          "default": 10
+        },
+        {
+          "type": "number",
+          "name": "Delay",
+          "min": 0,
+          "max": 220,
+          "default": 15
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyCrit",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "name": "Hold",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Velocity",
+      "description": "Modifies incoming knockback.",
+      "key": "V",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Horizontal",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "type": "number",
+          "name": "Vertical",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "type": "number",
+          "name": "Chance",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhenTargeting",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Reach",
+      "description": "Extends interaction distance.",
+      "key": "E",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Amount",
+          "min": 3,
+          "max": 3.5,
+          "default": 3.12
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhileMining",
+          "default": false
+        },
+        {
+          "type": "number",
+          "name": "Chance",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        }
+      ]
+    },
+    {
+      "name": "Hitbox",
+      "description": "Widens the client-side target box.",
+      "key": "H",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Horizontal",
+          "min": 0.5,
+          "max": 1.5,
+          "default": 1.1
+        },
+        {
+          "type": "number",
+          "name": "Vertical",
+          "min": 0.5,
+          "max": 2,
+          "default": 1.1
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyPlayers",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "AutoClicker",
+      "description": "Sustained click automation with optional jitter.",
+      "key": "J",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "CPS",
+          "min": 1,
+          "max": 20,
+          "default": 8
+        },
+        {
+          "type": "number",
+          "name": "Jitter",
+          "min": 0,
+          "max": 4,
+          "default": 1
+        },
+        {
+          "type": "boolean",
+          "name": "Hold",
+          "default": true
+        },
+        {
+          "type": "boolean",
+          "name": "WhileEating",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "WTap",
+      "description": "Brief strafe-cut after a hit to reset knockback.",
+      "key": "W",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "HoldTicks",
+          "min": 1,
+          "max": 5,
+          "default": 2
+        },
+        {
+          "type": "number",
+          "name": "Chance",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyOnSwing",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "STap",
+      "description": "Holds S for a tick-perfect knockback reset.",
+      "key": "S",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "HoldTicks",
+          "min": 1,
+          "max": 4,
+          "default": 2
+        },
+        {
+          "type": "number",
+          "name": "Chance",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyCrit",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "ShieldDisabler",
+      "description": "Auto-switches weapon or angles to break a raised shield.",
+      "key": "D",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "mode",
+          "name": "Mode",
+          "options": [
+            "Switch",
+            "Angle"
+          ],
+          "default": "Switch"
+        },
+        {
+          "type": "number",
+          "name": "Slot",
+          "min": 0,
+          "max": 8,
+          "default": 1
+        },
+        {
+          "type": "number",
+          "name": "Delay",
+          "min": 0,
+          "max": 120,
+          "default": 30
+        }
+      ]
+    },
+    {
+      "name": "MaceSlam",
+      "description": "Auto-timestamps a mace crouch-slam for a falling critical.",
+      "key": "M",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "FallDistance",
+          "min": 1.5,
+          "max": 4,
+          "default": 2
+        },
+        {
+          "type": "boolean",
+          "name": "AutoJump",
+          "default": true
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhileFalling",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "BowAimbot",
+      "description": "Ballistic prediction with gravity compensation for arrows.",
+      "key": "B",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Prediction",
+          "min": 0,
+          "max": 20,
+          "default": 8
+        },
+        {
+          "type": "number",
+          "name": "GravityComp",
+          "min": 0,
+          "max": 100,
+          "default": 85
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhileDrawing",
+          "default": true
+        },
+        {
+          "type": "mode",
+          "name": "Target",
+          "options": [
+            "Nearest",
+            "LowestHealth"
+          ],
+          "default": "Nearest"
+        }
+      ]
+    },
+    {
+      "name": "AutoTotem",
+      "description": "Keeps a totem slotted in the offhand.",
+      "key": "O",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Delay",
+          "min": 0,
+          "max": 400,
+          "default": 80
+        },
+        {
+          "type": "boolean",
+          "name": "HotbarSlot",
+          "default": true
+        },
+        {
+          "type": "boolean",
+          "name": "PreventWhileEating",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "Backtrack",
+      "description": "Buffers and replays enemy positions for a window of time.",
+      "key": "K",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "type": "number",
+          "name": "Ticks",
+          "min": 1,
+          "max": 8,
+          "default": 3
+        },
+        {
+          "type": "boolean",
+          "name": "OnlyWhenTargeting",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "name": "VisualBox",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
