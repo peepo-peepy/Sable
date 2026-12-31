@@ -5,6 +5,7 @@ import com.enik.sable.module.Module;
 import com.enik.sable.module.setting.BooleanSetting;
 import com.enik.sable.module.setting.NumberSetting;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
+import net.minecraft.entity.attribute.EntityAttributes;
 import org.lwjgl.glfw.GLFW;
 
 public class Reach extends Module {
@@ -18,7 +19,7 @@ public class Reach extends Module {
 
     private EntityAttributeInstance attr() {
         if (mc.player == null) return null;
-        return mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
+        return mc.player.getAttributeInstance(EntityAttributes.ENTITY_INTERACTION_RANGE);
     }
 
     @Override
