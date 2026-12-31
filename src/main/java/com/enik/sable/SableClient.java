@@ -38,9 +38,15 @@ public class SableClient implements ClientModInitializer {
         guiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.sable.clickgui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, KeyBinding.Category.MISC));
 
+        ClientTickEvents.START_CLIENT_TICK.register(client -> Module.tickSyntheticInput());
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (guiKey.wasPressed()) client.setScreen(new ClickGuiScreen());
-            if (client.player != null) ModuleRegistry.dispatchTick();
+            if (client.player != null) {
+                ModuleRegistry.dispatchTick();
+            } else {
+                Module.resetSyntheticInput();
+            }
         });
 
         HudRenderCallback.EVENT.register((ctx, tickCounter) -> {
