@@ -14,6 +14,10 @@ import java.util.List;
 
 public abstract class Module {
     protected final MinecraftClient mc = MinecraftClient.getInstance();
+    private static final InputUtil.Key LEFT_MOUSE =
+            InputUtil.Type.MOUSE.createFromCode(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+    private static boolean syntheticReleasePending;
+
     private final String id;
     private final String name;
     private final String description;
@@ -48,11 +52,27 @@ public abstract class Module {
     }
 
     /**
-     * Queue a left-button press through Minecraft's normal input pipeline.
-     * The next client input pass performs the click using vanilla interaction.
+     * Queues a short left-button press in Minecraft's own key-binding state.
+     * The vanilla input handler performs the interaction; no packet is built
+     * or sent directly by Sable.
      */
     protected final void simulateLeftClick() {
-        KeyBinding.onKeyPressed(InputUtil.Type.MOUSE.createFromCode(GLFW.GLFW_MOUSE_BUTTON_LEFT));
+        if (syntheticReleasePending) return;
+        KeyBinding.setKeyPressed(LEFT_MOUSE, true);
+        KeyBinding.onKeyPressed(LEFT_MOUSE);
+        syntheticReleasePending = true;
+    }
+
+    /** Complete a queued click pulse at the start of the following client tick. */
+    public static void tickSyntheticInput() {
+        if (!syntheticReleasePending) return;
+        KeyBinding.setKeyPressed(LEFT_MOUSE, false);
+        syntheticReleasePending = false;
+    }
+
+    public static void resetSyntheticInput() {
+        if (syntheticReleasePending) KeyBinding.setKeyPressed(LEFT_MOUSE, false);
+        syntheticReleasePending = false;
     }
 
     public final void toggle() {
