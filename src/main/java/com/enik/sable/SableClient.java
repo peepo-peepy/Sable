@@ -36,7 +36,7 @@ public class SableClient implements ClientModInitializer {
         ModuleRegistry.register(new Backtrack());
 
         guiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.sable.clickgui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.sable"));
+                "key.sable.clickgui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, KeyBinding.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (guiKey.wasPressed()) client.setScreen(new ClickGuiScreen());
