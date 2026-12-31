@@ -1,11 +1,28 @@
+// NumberSetting.java
 package com.enik.sable.module.setting;
+
 public final class NumberSetting extends Setting<Double> {
-    private final double min,max;
-    public NumberSetting(String name,double min,double max,double value){
-        super(name,value);
-        if(min>max||value<min||value>max)throw new IllegalArgumentException("Invalid number setting bounds");
-        this.min=min;this.max=max;
+    private final double min, max, step;
+
+    public NumberSetting(String name, double min, double max, double step, double def) {
+        super(name, def);
+        this.min = min;
+        this.max = max;
+        this.step = step;
     }
-    public double getMin(){return min;}
-    public double getMax(){return max;}
+
+    public double min() { return min; }
+    public double max() { return max; }
+    public double step() { return step; }
+
+    @Override
+    public void set(Double v) {
+        super.set(Math.max(min, Math.min(max, v)));
+    }
+
+    @Override
+    public String display() {
+        double v = get();
+        return v == Math.rint(v) ? String.valueOf((int) v) : String.format("%.2f", v);
+    }
 }

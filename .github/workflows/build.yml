@@ -21,14 +21,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - name: Install jq
-        run: sudo apt-get update && sudo apt-get install -y jq
       - name: Read version
         run: |
           VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | xargs)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-      - name: Generate sources
-        run: chmod +x gen/generate.sh && ./gen/generate.sh
       - name: Build
         run: gradle build --no-daemon --stacktrace
       - name: Rename jar
@@ -38,12 +34,6 @@ jobs:
         with:
           name: sable-jar
           path: build/libs/sable-*.jar
-          if-no-files-found: error
-      - name: Upload generated sources
-        uses: actions/upload-artifact@v4
-        with:
-          name: sable-generated-sources
-          path: build/generated/
           if-no-files-found: error
       - name: Release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

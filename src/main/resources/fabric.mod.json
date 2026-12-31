@@ -7,6 +7,7 @@
   "authors": ["enik"],
   "environment": "client",
   "entrypoints": { "client": ["com.enik.sable.SableClient"] },
+  "mixins": ["sable.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",

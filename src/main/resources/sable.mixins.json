@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.enik.sable.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityMixin",
+    "InteractionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

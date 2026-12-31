@@ -1,3 +1,11 @@
 package com.enik.sable.gui;
-/** Icon identifiers used by generated category metadata. */
-public final class Icons { private Icons() {} }
+
+public final class Icons {
+    private Icons() {}
+    public static final String[] SWORD = {"sword"};
+    public static final String[] WRENCH = {"wrench"};
+    public static final String[] GEAR = {"gear"};
+    public static final String[] EYE = {"eye"};
+    public static final String[] GLOBE = {"globe"};
+    public static final String[] GRID = {"grid"};
+}
