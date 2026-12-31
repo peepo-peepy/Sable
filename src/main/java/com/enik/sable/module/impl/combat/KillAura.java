@@ -8,7 +8,6 @@ import com.enik.sable.module.setting.NumberSetting;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.Hand;
 import org.lwjgl.glfw.GLFW;
 
 public class KillAura extends Module {
@@ -18,10 +17,14 @@ public class KillAura extends Module {
     private final ModeSetting target = mode("Target", "Distance", "Distance", "Health", "Angle");
     private final BooleanSetting throughWalls = bool("ThroughWalls", false);
     private final BooleanSetting swing = bool("Swing", true);
+    private long lastClickNanos;
 
     public KillAura() {
-        super("kill_aura", "KillAura", "Rotates and swings at the nearest in-range target.", Category.COMBAT, GLFW.GLFW_KEY_R);
+        super("kill_aura", "KillAura", "Targets nearby entities through vanilla left-click input.", Category.COMBAT, GLFW.GLFW_KEY_R);
     }
+
+    @Override
+    public void onEnable() { lastClickNanos = 0L; }
 
     @Override
     public void onTick() {
@@ -52,10 +55,14 @@ public class KillAura extends Module {
         if (best == null) return;
         if (!"Silent".equals(mode.get())) aimAt(best);
 
-        double threshold = Math.min(1.0, cps.get() / 20.0);
-        if (mc.player.getAttackCooldownProgress(0.5F) >= threshold) {
-            mc.interactionManager.attackEntity(mc.player, best);
-            if (swing.get()) mc.player.swingHand(Hand.MAIN_HAND);
-        }
+        long now = System.nanoTime();
+        long interval = (long) (1_000_000_000.0 / cps.get());
+        if (lastClickNanos != 0L && now - lastClickNanos < interval) return;
+        if (mc.player.getAttackCooldownProgress(0.5F) < 0.9F) return;
+
+        // The vanilla click raycast decides what is hit; don't directly attack
+        // a target that the player's crosshair is not actually pointing at.
+        simulateLeftClick();
+        lastClickNanos = now;
     }
 }
